@@ -249,7 +249,8 @@ export function Footer({ site }) {
                 },
                 {
                   label: 'Instagram',
-                  href: '#contact',
+                  href: 'https://www.instagram.com/_freelancetech_/',
+                  external: true,
                   svg: (
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -268,10 +269,11 @@ export function Footer({ site }) {
                     </svg>
                   ),
                 },
-              ].map(({ label, href, svg }) => (
+              ].map(({ label, href, external, svg }) => (
                 <a
                   key={label}
                   href={href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   aria-label={label}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e4ddf0] bg-white text-[#5c546a] transition-all hover:-translate-y-0.5 hover:border-[#7c16e8] hover:bg-[#f5eeff] hover:text-[#7c16e8]"
                 >
@@ -328,6 +330,33 @@ export function Footer({ site }) {
                 </a>
               </li>
             </ul>
+
+            <h2 className="mt-7 text-xs font-bold tracking-wider text-[#160e22] uppercase">
+              Explore Our Products
+            </h2>
+            <div className="mt-3 flex items-center gap-3">
+              {[
+                { name: 'VEXA Invoice', href: 'https://vexainvoice.vexatech.in/', logo: '/products/vexa-invoice.jpg' },
+                { name: 'Grab2Go', href: 'https://grab2go.in/', logo: '/products/grab2go.jpg' },
+                { name: 'VARNAM', href: 'https://varnam.vexatech.in/', logo: '/products/varnam.jpg' },
+              ].map((product) => (
+                <a
+                  key={product.name}
+                  href={product.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={product.name}
+                  aria-label={`${product.name} (opens in a new tab)`}
+                  className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#e4ddf0] bg-white p-1 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#7c16e8] hover:shadow-sm"
+                >
+                  <img
+                    src={product.logo}
+                    alt={`${product.name} logo`}
+                    className="h-full w-full rounded-full object-contain"
+                  />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
